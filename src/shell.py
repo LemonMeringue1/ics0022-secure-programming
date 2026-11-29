@@ -61,7 +61,6 @@ def _unlock(path: str) -> Vault | None:
             continue
         except VaultFormatError:
             raise VaultFormatError("invalid vault file") from None
-            return None
     print("Too many failed attempts.")
     return None
 
