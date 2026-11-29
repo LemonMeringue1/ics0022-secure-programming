@@ -52,8 +52,6 @@ def save_vault(path: str, data: dict, *, must_not_exist: bool = False) -> None:
         else:
             os.replace(tmp, real)
         _fsync_dir(directory)
-
-
     except BaseException:
         try:
             os.unlink(tmp)
