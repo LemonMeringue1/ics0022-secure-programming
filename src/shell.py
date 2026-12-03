@@ -38,7 +38,7 @@ def _create(path: str) -> Vault | None:
     for _ in range(MAX_ATTEMPTS):
         try:
             pw = getpass.getpass("Choose master password: ")
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print("\nUser exited.")
             return None
 
@@ -56,7 +56,7 @@ def _unlock(path: str) -> Vault | None:
     for _ in range(MAX_ATTEMPTS):
         try:
             pw = getpass.getpass("Master password: ")
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, EOFError):
             print("\nUser exited")
             return None
         try:
