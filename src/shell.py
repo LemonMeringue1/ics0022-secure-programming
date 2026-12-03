@@ -36,7 +36,11 @@ logger = logging.getLogger(__name__)
 def _create(path: str) -> Vault | None:
     print("No vault found. Creating a new one.")
     for _ in range(MAX_ATTEMPTS):
-        pw = getpass.getpass("Choose master password: ")
+        try:
+            pw = getpass.getpass("Choose master password: ")
+        except KeyboardInterrupt:
+            print("\nUser exited.")
+            return None
 
         if getpass.getpass("Repeat master password: ") != pw:
             print("Passwords do not match.")
@@ -53,7 +57,8 @@ def _unlock(path: str) -> Vault | None:
         try:
             pw = getpass.getpass("Master password: ")
         except KeyboardInterrupt:
-            break
+            print("\nUser exited")
+            return None
         try:
             return Vault.open(path, pw)
         except DecryptionError:
