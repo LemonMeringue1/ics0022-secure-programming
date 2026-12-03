@@ -71,6 +71,9 @@ class Vault:
 
     @classmethod
     def open(cls, path: str, master_password: str) -> "Vault":
+        if len(master_password) > MAX_PASSWORD_LENGTH:
+            raise ValueError
+
         data = load_vault(path)
         kdf = data["kdf"]
         header = {"version": VERSION, "kdf": kdf}

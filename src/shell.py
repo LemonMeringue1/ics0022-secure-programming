@@ -65,7 +65,10 @@ def _unlock(path: str) -> Vault | None:
             print("Wrong password or corrupted/tampered vault.")
             continue
         except VaultFormatError:
-            raise VaultFormatError("invalid vault file") from None
+            print("invalid vault file")
+            return None
+        except ValueError:
+            print("password too long")
     print("Too many failed attempts.")
     return None
 
